@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VS Code - food_delivery.py</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            overflow: hidden;
+        }
+
+        .vscode-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Title Bar */
+        .title-bar {
+            background-color: #323233;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            font-size: 13px;
+            border-bottom: 1px solid #252526;
+        }
+
+        .title-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-item {
+            color: #cccccc;
+            font-size: 13px;
+        }
+
+        .title-bar-center {
+            flex: 1;
+            text-align: center;
+            color: #cccccc;
+        }
+
+        /* Activity Bar */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .activity-bar {
+            width: 48px;
+            background-color: #333333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 10px;
+            gap: 20px;
+        }
+
+        .activity-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #858585;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .activity-icon.active {
+            color: #ffffff;
+            border-left: 2px solid #007acc;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: #252526;
+            border-right: 1px solid #1e1e1e;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #cccccc;
+            font-weight: bold;
+        }
+
+        .file-tree {
+            padding: 0 10px;
+        }
+
+        .file-item {
+            padding: 5px 10px;
+            font-size: 13px;
+            color: #cccccc;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .file-item.active {
+            background-color: #37373d;
+        }
+
+        .file-icon {
+            color: #519aba;
+        }
+
+        /* Editor */
+        .editor-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #1e1e1e;
+        }
+
+        .tabs {
+            background-color: #252526;
+            display: flex;
+            height: 35px;
+            border-bottom: 1px solid #1e1e1e;
+        }
+
+        .tab {
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #2d2d2d;
+            color: #969696;
+            font-size: 13px;
+            border-right: 1px solid #1e1e1e;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background-color: #1e1e1e;
+            color: #ffffff;
+        }
+
+        .tab-close {
+            margin-left: 10px;
+            opacity: 0.6;
+        }
+
+        .editor {
+            flex: 1;
+            padding: 20px;
+            overflow: auto;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .line {
+            display: flex;
+            min-height: 19px;
+        }
+
+        .line-number {
+            width: 50px;
+            text-align: right;
+            padding-right: 20px;
+            color: #858585;
+            user-select: none;
+        }
+
+        .line-content {
+            flex: 1;
+            white-space: pre;
+        }
+
+        /* Syntax Highlighting */
+        .keyword {
+            color: #569cd6;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .builtin {
+            color: #4ec9b0;
+        }
+
+        .operator {
+            color: #d4d4d4;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: 22px;
+            background-color: #007acc;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            font-size: 12px;
+            color: #ffffff;
+            justify-content: space-between;
+        }
+
+        .status-left, .status-right {
+            display: flex;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="vscode-container">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <div class="title-bar-left">
+                <span class="menu-item">File</span>
+                <span class="menu-item">Edit</span>
+                <span class="menu-item">Selection</span>
+                <span class="menu-item">View</span>
+                <span class="menu-item">Go</span>
+                <span class="menu-item">Run</span>
+                <span class="menu-item">Terminal</span>
+                <span class="menu-item">Help</span>
+            </div>
+            <div class="title-bar-center">
+                food_delivery.py - Visual Studio Code
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div class="main-container">
+            <!-- Activity Bar -->
+            <div class="activity-bar">
+                <div class="activity-icon active">📄</div>
+                <div class="activity-icon">🔍</div>
+                <div class="activity-icon">⎇</div>
+                <div class="activity-icon">▶</div>
+                <div class="activity-icon">⚙</div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">Explorer</div>
+                <div class="file-tree">
+                    <div class="file-item active">
+                        <span class="file-icon">🐍</span>
+                        <span>food_delivery.py</span>
+                    </div>
+                    <div class="file-item">
+                        <span class="file-icon">📄</span>
+                        <span>README.md</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editor -->
+            <div class="editor-container">
+                <div class="tabs">
+                    <div class="tab active">
+                        <span class="file-icon">🐍</span>
+                        <span>food_delivery.py</span>
+                        <span class="tab-close">×</span>
+                    </div>
+                </div>
+                <div class="editor">
+                    <div class="line">
+                        <span class="line-number">1</span>
+                        <span class="line-content"><span class="keyword">import</span> <span class="builtin">time</span></span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">2</span>
+                        <span class="line-content"><span class="keyword">import</span> <span class="builtin">random</span></span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">3</span>
+                        <span class="line-content"></span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">4</span>
+                        <span class="line-content"><span class="keyword">def</span> <span class="function">prepare_food</span>():</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">5</span>
+                        <span class="line-content">    prep_time = random.<span class="function">randint</span>(<span class="number">2</span>, <span class="number">5</span>)</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">6</span>
+                        <span class="line-content">    <span class="builtin">print</span>(<span class="string">f"Preparing food... (takes {prep_time} seconds)"</span>)</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">7</span>
+                        <span class="line-content">    time.<span class="function">sleep</span>(prep_time)</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">8</span>
+                        <span class="line-content"></span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">9</span>
+                        <span class="line-content"><span class="keyword">def</span> <span class="function">assign_rider</span>():</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">10</span>
+                        <span class="line-content">    <span class="builtin">print</span>(<span class="string">"Assigning delivery rider..."</span>)</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">11</span>
+                        <span class="line-content">    time.<span class="function">sleep</span>(<span class="number">1</span>)  <span class="comment"># Simulate rider assignment time</span></span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">12</span>
+                        <span class="line-content"></span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">13</span>
+                        <span class="line-content"><span class="keyword">def</span> <span class="function">deliver_order</span>():</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">14</span>
+                        <span class="line-content">    delivery_time = random.<span class="function">randint</span>(<span class="number">3</span>, <span class="number">6</span>)</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">15</span>
+                        <span class="line-content">    <span class="builtin">print</span>(<span class="string">f"Delivering order... (takes {delivery_time} seconds)"</span>)</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">16</span>
+                        <span class="line-content">    time.<span class="function">sleep</span>(delivery_time)</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">17</span>
+                        <span class="line-content"></span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">18</span>
+                        <span class="line-content"><span class="keyword">def</span> <span class="function">online_food_delivery_simulation</span>():</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">19</span>
+                        <span class="line-content">    <span class="builtin">print</span>(<span class="string">"Order placed by customer."</span>)</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">20</span>
+                        <span class="line-content">    <span class="function">prepare_food</span>()</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">21</span>
+                        <span class="line-content">    <span class="function">assign_rider</span>()</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">22</span>
+                        <span class="line-content">    <span class="function">deliver_order</span>()</span>
+                    </div>
+                    <div class="line">
+                        <span class="line-number">23</span>
+                        <span class="line-content">    <span class="builtin">print</span>(<span class="string">"Order delivered successfully!"</span>)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span>⎇ main</span>
+                <span>✓</span>
+            </div>
+            <div class="status-right">
+                <span>Ln 1, Col 1</span>
+                <span>Spaces: 4</span>
+                <span>UTF-8</span>
+                <span>Python</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
